@@ -391,4 +391,5 @@ known_devices: dict[str, DeviceDefinition] = {
     DeviceLockUBoltZwave.model: DeviceLockUBoltZwave(),
     DeviceLockUL3.model: DeviceLockUL3(),
     DeviceLockUL300.model: DeviceLockUL300(),
+    "U-Bolt-PRO": DeviceLockUBolt(),
 }
