@@ -103,7 +103,7 @@ class UtecClient:
 
         response = await self._post(url, headers, data)
         if response.get("error"):
-            logger.debug(response.get("error")
+            logger.debug(response.get("error"))
             raise InvalidCredentials("Login/password combination not found.")
 
     async def _get_addresses(self) -> None:
