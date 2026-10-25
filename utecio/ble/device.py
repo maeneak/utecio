@@ -56,7 +56,7 @@ class UtecBleDevice:
         self.name = device_name
         self.model: str = device_model
         self.capabilities: DeviceDefinition | Any = known_devices.get(
-            device_model, GenericLock
+            device_model, GenericLock()
         )
         self._requests: list[UtecBleRequest] = []
         self.config: dict[str, Any]
@@ -78,6 +78,7 @@ class UtecBleDevice:
         new_device = cls(
             device_name=json_config["name"],
             uid=str(json_config["user"]["uid"]),
+            #password=(lambda p: (print('UTEC PW DEBUG: raw=' + repr(json_config["user"]["password"]) + ' decoded=' + repr(p)), p)[1])(decode_password(json_config["user"]["password"])),
             password=decode_password(json_config["user"]["password"]),
             mac_uuid=json_config["uuid"],
             device_model=json_config["model"],
@@ -105,7 +106,7 @@ class UtecBleDevice:
 
     def debug(self, msg: object, *args: object):
         if logger.level < 20:
-            logger.debug(msg, args)
+            logger.debug(msg, *args)
 
     def add_request(self, request: "UtecBleRequest", priority: bool = False):
         request.device = self
@@ -133,7 +134,7 @@ class UtecBleDevice:
                     client_class=BleakClient,
                     device=device,
                     name=self.mac_uuid,
-                    max_attempts=1 if self.wurx_uuid else 2,
+                    max_attempts=1 if self.wurx_uuid else 4,
                     ble_device_callback=self._brc_get_lock_device,
                 )
             except (BleakNotFoundError, BleakError):
@@ -426,6 +427,7 @@ class UtecBleResponse:
 
     async def _read_response(self):
         try:
+            #print(f'UTEC RAW: {self.command.name} success={self.success} data={self.data.hex()}')
             self.device.debug(
                 "(%s) Response %s (%s): %s",
                 self.device.mac_uuid,
