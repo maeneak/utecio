@@ -78,7 +78,8 @@ class UtecBleDevice:
         new_device = cls(
             device_name=json_config["name"],
             uid=str(json_config["user"]["uid"]),
-            password=(lambda p: (print('UTEC PW DEBUG: raw=' + repr(json_config["user"]["password"]) + ' decoded=' + repr(p)), p)[1])(decode_password(json_config["user"]["password"])),
+            #password=(lambda p: (print('UTEC PW DEBUG: raw=' + repr(json_config["user"]["password"]) + ' decoded=' + repr(p)), p)[1])(decode_password(json_config["user"]["password"])),
+            password=decode_password(json_config["user"]["password"]),
             mac_uuid=json_config["uuid"],
             device_model=json_config["model"],
         )
@@ -426,7 +427,7 @@ class UtecBleResponse:
 
     async def _read_response(self):
         try:
-            print(f'UTEC RAW: {self.command.name} success={self.success} data={self.data.hex()}')
+            #print(f'UTEC RAW: {self.command.name} success={self.success} data={self.data.hex()}')
             self.device.debug(
                 "(%s) Response %s (%s): %s",
                 self.device.mac_uuid,
